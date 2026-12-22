@@ -222,7 +222,7 @@ function custInfo(){const g=id=>($(id)?$(id).value.trim():'');const c={name:g('c
 function dataBlob(u){const m=u.split(',');const bin=atob(m[1]);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
 async function shareOrder(items,text){
   const ps=items.map(i=>i.p);
-  if(window.AndroidShare){AndroidShare.share(text,JSON.stringify(ps.map(p=>p.image).filter(x=>x&&x.indexOf('data:')!==0)),S.shop.whatsapp);return}
+  if(window.Android){Android.share(text,JSON.stringify(ps.map(p=>p.image).filter(x=>x&&x.indexOf('data:')!==0)),S.shop.whatsapp);return}
   try{
     const files=[];
     for(const p of ps){const s=src(p);const b=s.indexOf('data:')===0?dataBlob(s):await (await fetch(s)).blob();files.push(new File([b],'p'+p.id+'.jpg',{type:'image/jpeg'}))}
