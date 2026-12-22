@@ -244,9 +244,7 @@ public class MainActivity extends Activity {
             new WebViewAssetLoader.Builder()
                 .addPathHandler(
                     "/www/",
-                    new WebViewAssetLoader.AssetsPathHandler(
-                        this, "www"
-                    )
+                    new WebViewAssetLoader.AssetsPathHandler(this)
                 )
                 .build();
 
