@@ -38,8 +38,8 @@ jobs:
 
       - name: Verify website assets
         run: |
-          test -s android/app/src/main/assets/www/index.html
-          test -s android/app/src/main/assets/www/products.json
+          test -s android/app/src/main/assets/index.html
+          test -s android/app/src/main/assets/products.json
           echo "Website assets are present."
 
       - name: Build debug APK
