@@ -1,0 +1,237 @@
+{
+ "shop": {
+  "name": "عطوري",
+  "tagline": "عطور أصلية ومعطرات جو وبخاخات جسم",
+  "phone": "07819161088",
+  "whatsapp": "9647819161088",
+  "currency": "د.ع"
+ },
+ "products": [
+  {
+   "id": 1,
+   "name": "Aqua Pura",
+   "category": "عطور",
+   "price": 0,
+   "image": "p08.jpg",
+   "desc": "عطر Eau de Parfum منعش، عبوة 70 مل.",
+   "avail": true
+  },
+  {
+   "id": 2,
+   "name": "Fawah - Grasse",
+   "category": "عطور",
+   "price": 0,
+   "image": "p16.jpg",
+   "desc": "عطر Eau de Parfum من Grasse Perfume، 80 مل.",
+   "avail": true
+  },
+  {
+   "id": 3,
+   "name": "La'Dor Bakhur - Laverne",
+   "category": "عطور",
+   "price": 0,
+   "image": "p25.jpg",
+   "desc": "عطر فاخر من Laverne Riyadh بعبوة مخططة مميزة.",
+   "avail": true
+  },
+  {
+   "id": 4,
+   "name": "Bois Impérial - Grasse Perfume",
+   "category": "عطور",
+   "price": 0,
+   "image": "p78.jpg",
+   "desc": "عطر فاخر من Grasse Perfume Paris.",
+   "avail": true
+  },
+  {
+   "id": 5,
+   "name": "Eyfel بخاخ معطر جو - التوت الأسود",
+   "category": "معطرات جو",
+   "price": 0,
+   "image": "p38.jpg",
+   "desc": "بخاخ معطر جو Eyfel برائحة التوت الأسود، 400 مل.",
+   "avail": true
+  },
+  {
+   "id": 6,
+   "name": "Eyfel بخاخ معطر جو - المحيط",
+   "category": "معطرات جو",
+   "price": 0,
+   "image": "p42.jpg",
+   "desc": "بخاخ معطر جو Eyfel برائحة المحيط، 400 مل.",
+   "avail": true
+  },
+  {
+   "id": 7,
+   "name": "Eyfel بخاخ معطر جو - الورد",
+   "category": "معطرات جو",
+   "price": 0,
+   "image": "p46.jpg",
+   "desc": "بخاخ معطر جو Eyfel برائحة الورد، 400 مل.",
+   "avail": true
+  },
+  {
+   "id": 8,
+   "name": "Eyfel بخاخ معطر جو - الغابة الاستوائية",
+   "category": "معطرات جو",
+   "price": 0,
+   "image": "p49.jpg",
+   "desc": "بخاخ معطر جو Eyfel برائحة الغابة الاستوائية، 400 مل.",
+   "avail": true
+  },
+  {
+   "id": 9,
+   "name": "Eyfel بخاخ معطر جو - ضوء القمر",
+   "category": "معطرات جو",
+   "price": 0,
+   "image": "p50.jpg",
+   "desc": "بخاخ معطر جو Eyfel برائحة ضوء القمر، 400 مل.",
+   "avail": true
+  },
+  {
+   "id": 10,
+   "name": "Eyfel بخاخ معطر جو - حديقة الزهور",
+   "category": "معطرات جو",
+   "price": 0,
+   "image": "p54.jpg",
+   "desc": "بخاخ معطر جو Eyfel برائحة حديقة الزهور، 400 مل.",
+   "avail": true
+  },
+  {
+   "id": 11,
+   "name": "Splendor - Seris Parfums",
+   "category": "بخاخات الجسم",
+   "price": 0,
+   "image": "p63.jpg",
+   "desc": "مزيل عرق ومعطر جسم Splendor من Seris Parfums (Deodorant Body Spray) عبوة بخاخ 200 مل بتصميم أبيض وأسود مخطط.",
+   "avail": true
+  },
+  {
+   "id": 12,
+   "name": "Hot Black",
+   "category": "رجالي",
+   "price": 0,
+   "image": "p64.jpg",
+   "desc": "عطر رجالي Eau de Toilette بخاخ طبيعي (Vaporisateur - Natural Spray)، 100 مل، في علبة رمادية بحروف حمراء بارزة.",
+   "avail": true
+  },
+  {
+   "id": 13,
+   "name": "Flower's Secret - Fairy Magic (Emper)",
+   "category": "معطرات الجسم",
+   "price": 0,
+   "image": "p65.jpg",
+   "desc": "معطر جسم منعش Refreshing Fragrance Mist من Emper، سلسلة Flower's Secret، 250 مل، بتصميم أسود ونحاسي مزخرف.",
+   "avail": true
+  },
+  {
+   "id": 14,
+   "name": "Nishane - Extrait de Parfum",
+   "category": "عطور",
+   "price": 0,
+   "image": "p66.jpg",
+   "desc": "عطر Extrait de Parfum من Nishane بتركيز عالٍ وثبات طويل، في علبة سوداء أنيقة بنقشة هندسية بيضاء.",
+   "avail": true
+  },
+  {
+   "id": 15,
+   "name": "Active Man - Chris Adams",
+   "category": "رجالي",
+   "price": 0,
+   "image": "p67.jpg",
+   "desc": "عطر رجالي Eau de Parfum من Chris Adams، 100 مل، منتج أصلي بعلبة كرتونية ذهبية وزرقاء.",
+   "avail": true
+  },
+  {
+   "id": 16,
+   "name": "Rexona Men - Advanced Protection",
+   "category": "بخاخات الجسم",
+   "price": 0,
+   "image": "p68.jpg",
+   "desc": "بخاخ مزيل عرق للرجال Rexona Men Advanced Protection مضاد للبكتيريا وغير مرئي (Antibacterial + Invisible) بحماية 72 ساعة مع Motionsense، بدون كحول.",
+   "avail": true
+  },
+  {
+   "id": 17,
+   "name": "Slazenger PWR للرجال",
+   "category": "بخاخات الجسم",
+   "price": 0,
+   "image": "p69.jpg",
+   "desc": "بخاخ مزيل عرق للرجال Slazenger PWR بعبوة سوداء وحمراء رياضية.",
+   "avail": true
+  },
+  {
+   "id": 18,
+   "name": "Fasio Pour Femme - Emper",
+   "category": "بخاخات الجسم",
+   "price": 0,
+   "image": "p70.jpg",
+   "desc": "بخاخ معطر للجسم نسائي Fasio Pour Femme من Emper (Perfumed Spray) بتصميم أسود وزهري وغطاء وردي لامع.",
+   "avail": true
+  },
+  {
+   "id": 19,
+   "name": "Dove Go Fresh - الرمان وليمون فيربينا",
+   "category": "بخاخات الجسم",
+   "price": 0,
+   "image": "p71.jpg",
+   "desc": "بخاخ مزيل عرق نسائي Dove Go Fresh برائحة الرمان وليمون فيربينا مع كريم مرطّب، حماية 48 ساعة، بدون كحول ومختبر جلدياً.",
+   "avail": true
+  },
+  {
+   "id": 20,
+   "name": "Flower's Secret - Orchid Fantasy (Emper)",
+   "category": "معطرات الجسم",
+   "price": 0,
+   "image": "p72.jpg",
+   "desc": "معطر جسم منعش Refreshing Fragrance Mist من Emper، سلسلة Flower's Secret برائحة الأوركيد، 250 مل، بغطاء بنفسجي لامع.",
+   "avail": true
+  },
+  {
+   "id": 21,
+   "name": "Lil Sabaya Fakat - للصبايا فقط",
+   "category": "بخاخات الجسم",
+   "price": 0,
+   "image": "p73.jpg",
+   "desc": "بخاخ معطر للجسم Perfumed Spray نسائي بعلبة بيضاء بطبعات شفاه ملونة وغطاء بنفسجي بحلقة فضية.",
+   "avail": true
+  },
+  {
+   "id": 22,
+   "name": "Flower's Secret - Pink Petals (Emper)",
+   "category": "معطرات الجسم",
+   "price": 0,
+   "image": "p74.jpg",
+   "desc": "معطر جسم منعش Refreshing Fragrance Mist من Emper، سلسلة Flower's Secret بتصميم أزهار الكرز الوردية، 250 مل، بغطاء فضي.",
+   "avail": true
+  },
+  {
+   "id": 23,
+   "name": "Hot Black White - بخاخ جسم معطر",
+   "category": "بخاخات الجسم",
+   "price": 0,
+   "image": "p75.jpg",
+   "desc": "بخاخ جسم معطر Perfumed Bodyspray، 200 مل، تركيز 39% حجمي، بعلبة بيضاء وحروف حمراء.",
+   "avail": true
+  },
+  {
+   "id": 24,
+   "name": "الأنوثة - Al Anoutha (بخاخ)",
+   "category": "بخاخات الجسم",
+   "price": 0,
+   "image": "p76.jpg",
+   "desc": "بخاخ معطر للجسم Perfumed Spray من أرض الخليج (Ard Al Khaleej) بعلبة بيضاء بنقوش دقيقة وحلقة فضية وغطاء وردي ذهبي.",
+   "avail": true
+  },
+  {
+   "id": 25,
+   "name": "Nivea Fresh Natural",
+   "category": "بخاخات الجسم",
+   "price": 0,
+   "image": "p77.jpg",
+   "desc": "بخاخ مزيل عرق Nivea Fresh Natural (Deodorant) بتقنية Infini Fresh، حماية 48 ساعة ونضارة تدوم طويلاً، مضاد للبكتيريا، 200 مل.",
+   "avail": true
+  }
+ ],
+ "nextId": 26
+}
