@@ -85,10 +85,14 @@ footer .lnk{background:none;border:0;color:var(--sand);opacity:.7;font-size:.8re
 .toast{position:fixed;top:calc(78px + var(--top));left:50%;transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px)}
-</style></head><body><div id="app"></div><script>
+</style></head><body><div id="app"></div><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,getDocs,doc,getDoc,writeBatch} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const fb=initializeApp({apiKey:"AIzaSyBfwvIHPKoEAf0PWzkYWch_geb7yyvNvkU",authDomain:"mohamed01-da66e.firebaseapp.com",projectId:"mohamed01-da66e",storageBucket:"mohamed01-da66e.firebasestorage.app",messagingSenderId:"860144431627",appId:"1:860144431627:web:556f71603b4e0acdc68d0e"});
+const auth=getAuth(fb),db=getFirestore(fb),ADMIN_UID="RorLnUtprNXyro5cdj7Z2bhCbvy1";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ADM='b5a8d593a3343178c0ea4bf65ad862bc638716669c5d7895c874c5bf455ced38';
 const TITLE='عطوري';
 const PH='data:image/svg+xml;utf8,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='400' height='400' fill='#f1eadd'/><text x='50%' y='55%' font-size='90' text-anchor='middle'>🧴</text></svg>");
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
@@ -96,7 +100,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 let S={shop:{name:'عطوري',tagline:'',phone:'',whatsapp:'',currency:'د.ع'},products:[],nextId:1};
 let cart=lsGet('cart',{}),favs=lsGet('favs',[]);
-let admin=lsGet('adm',false);
+let admin=false,currentUser=null;
 let cat='الكل',q='',sort='def',onlyFav=false,dirty=false,mode='',curId=0,E=null,sureDel=0,sureClear=false;
 
 const fmt=n=>Number(n).toLocaleString('ar-IQ')+' '+S.shop.currency;
@@ -227,15 +231,12 @@ async function shareOrder(items,text){
   window.open(waLink(text),'_blank');
 }
 /* ---------- admin ---------- */
-async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 function openLogin(){
-  openSheet('<h2>دخول المشرف<button class="x" data-a="close">✕</button></h2><div class="f"><label>اسم الحساب<input id="lUser" autocomplete="username" autocapitalize="none"></label><label>الرمز<input id="lPass" type="password" autocomplete="current-password"></label></div><p class="err" id="lErr"></p><button class="btn gold" data-a="dologin">دخول</button>','login');
+  openSheet('<h2>دخول المشرف<button class="x" data-a="close">✕</button></h2><div class="f"><label>البريد الإلكتروني<input id="lUser" type="email" autocomplete="username" dir="ltr"></label><label>كلمة المرور<input id="lPass" type="password" autocomplete="current-password"></label></div><p class="err" id="lErr"></p><button class="btn gold" data-a="dologin">دخول</button>','login');
 }
 async function doLogin(){
-  const u=$('lUser').value.trim(),p=$('lPass').value;
-  let h='';try{h=await sha(u+':'+p)}catch(e){$('lErr').textContent='المتصفح لا يدعم تسجيل الدخول هنا';return}
-  if(h===ADM){admin=true;lsSet('adm',true);closeSheet();renderAll();toast('تم تسجيل الدخول')}
-  else $('lErr').textContent='اسم الحساب أو الرمز غير صحيح';
+  try{await signInWithEmailAndPassword(auth,$('lUser').value.trim(),$('lPass').value);closeSheet()}
+  catch(e){$('lErr').textContent='تعذّر الدخول. تحقق من البريد وكلمة المرور.'}
 }
 function openEdit(id){
   const p=id?byId(id):null;
@@ -264,22 +265,18 @@ function saveProd(){
   else{o.id=S.nextId++;S.products.unshift(o)}
   dirty=true;closeSheet();renderAll();toast('تم الحفظ. اضغط «حفظ ونشر» ليظهر للزبائن');
 }
-function openSettings(note){
-  const s=S.shop,ri=repoInfo();
-  openSheet('<h2>إعدادات المتجر<button class="x" data-a="close">✕</button></h2><div class="f">'+
-   '<label>اسم المتجر<input id="sName" value="'+esc(s.name)+'"></label>'+
-   '<label>الشعار النصي<input id="sTag" value="'+esc(s.tagline)+'"></label>'+
-   '<label>رقم الهاتف<input id="sPhone" inputmode="tel" value="'+esc(s.phone)+'"></label>'+
-   '<label>رقم واتساب بالصيغة الدولية بدون + (العراق 964)<input id="sWa" inputmode="numeric" value="'+esc(s.whatsapp)+'"></label>'+
-   '<label>العملة<input id="sCur" value="'+esc(s.currency)+'"></label>'+
-   '<hr style="border:0;border-top:1px solid var(--line);width:100%"><b>ربط النشر (GitHub)</b>'+(note?'<p class="err">'+esc(note)+'</p>':'')+
-   '<label>رمز GitHub (يُحفظ على هذا الجهاز فقط)<input id="gTok" type="password" autocomplete="off" value="'+esc(ri.t||'')+'"></label>'+
-   '<label>المستودع (اسم المستخدم/الاسم)<input id="gRepo" dir="ltr" value="'+esc(ri.o&&ri.r?ri.o+'/'+ri.r:'')+'" placeholder="alexmyatwo-bot/Perfume1"></label></div><button class="btn gold" data-a="savesettings">حفظ</button>','settings');
+function openSettings(){
+ const v=S.shop;
+ openSheet('<h2>إعدادات المتجر<button class="x" data-a="close">✕</button></h2><div class="f">'+
+ '<label>اسم المتجر<input id="sName" value="'+esc(v.name)+'"></label>'+
+ '<label>الشعار النصي<input id="sTag" value="'+esc(v.tagline)+'"></label>'+
+ '<label>رقم الهاتف<input id="sPhone" value="'+esc(v.phone)+'"></label>'+
+ '<label>رقم واتساب<input id="sWa" value="'+esc(v.whatsapp)+'"></label>'+
+ '<label>العملة<input id="sCur" value="'+esc(v.currency)+'"></label></div><button class="btn gold" data-a="savesettings">حفظ</button>','settings');
 }
 function saveSettings(){
   const s=S.shop;s.name=$('sName').value.trim()||s.name;s.tagline=$('sTag').value.trim();s.phone=$('sPhone').value.trim();
   s.whatsapp=$('sWa').value.replace(/\D/g,'')||s.whatsapp;s.currency=$('sCur').value.trim()||s.currency;
-  {const rp=$('gRepo').value.trim().split('/');lsSet('gh',{token:$('gTok').value.trim(),owner:rp[0]||'',repo:rp[1]||''})}
   dirty=true;closeSheet();renderAll();toast('تم الحفظ. اضغط «حفظ ونشر» ليظهر للزبائن');
 }
 
@@ -344,7 +341,7 @@ document.addEventListener('click',e=>{
     else if(a==='clear'){if(sureClear){cart={};sureClear=false;gridUI();openCart()}else{sureClear=true;openCart()}}
     else if(a==='login')openLogin();
     else if(a==='dologin')doLogin();
-    else if(a==='logout'){admin=false;lsSet('adm',false);renderAll();toast('تم تسجيل الخروج')}
+    else if(a==='logout'){signOut(auth).catch(()=>toast('تعذّر تسجيل الخروج'))}
     else if(a==='add')openEdit(0);
     else if(a==='edit')openEdit(id);
     else if(a==='del'){if(sureDel===id){S.products=S.products.filter(p=>p.id!==id);delete cart[id];sureDel=0;dirty=true;renderAll()}else{sureDel=id;gridUI()}}
