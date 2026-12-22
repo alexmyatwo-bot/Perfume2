@@ -280,52 +280,51 @@ function saveSettings(){
   dirty=true;closeSheet();renderAll();toast('تم الحفظ. اضغط «حفظ ونشر» ليظهر للزبائن');
 }
 
-function b64utf8(s){return btoa(unescape(encodeURIComponent(s)))}
-function repoInfo(){
-  const g=lsGet('gh',{});let o=g.owner,r=g.repo;
-  if(!o||!r){const h=location.hostname;if(/\.github\.io$/.test(h)){o=h.split('.')[0];r=location.pathname.split('/')[1]||''}}
-  return {o:o,r:r,t:g.token};
-}
-async function gh(method,path,body){
-  const ri=repoInfo();
-  const res=await fetch('https://api.github.com'+path,{method:method,headers:{'Authorization':'Bearer '+ri.t,'Accept':'application/vnd.github+json'},body:body?JSON.stringify(body):undefined});
-  const j=await res.json().catch(()=>({}));
-  if(!res.ok){const e=new Error(j.message||String(res.status));e.status=res.status;throw e}
-  return j;
-}
 let publishing=false;
 async function publish(){
-  if(publishing)return;
-  const ri=repoInfo();
-  if(!ri.o||!ri.r||!ri.t){openSettings('أدخل رمز GitHub واسم المستودع ثم اضغط حفظ، بعدها اضغط «حفظ ونشر».');return}
-  publishing=true;const b=$('pubBtn');if(b){b.disabled=true;b.textContent='جارٍ النشر…'}
-  const base='/repos/'+ri.o+'/'+ri.r+'/contents/';
-  try{
-    for(const p of S.products){
-      if(p.pending){
-        const path='images/'+p.id+'-'+Date.now()+'.jpg';
-        await gh('PUT',base+path,{message:'add image',content:p.pending.split(',')[1]});
-        p.image=path;p.preview=p.pending;delete p.pending;
-      }
-    }
-    const out=JSON.stringify({shop:S.shop,products:S.products.map(p=>{const x=Object.assign({},p);delete x.preview;delete x.pending;return x}),nextId:S.nextId},null,1);
-    let sha;
-    try{sha=(await gh('GET',base+'products.json')).sha}catch(e){if(e.status!==404)throw e}
-    await gh('PUT',base+'products.json',{message:'update products',content:b64utf8(out),sha:sha});
-    dirty=false;toast('تم النشر. تظهر التعديلات للزبائن خلال دقيقة تقريباً');
-  }catch(e){
-    if(e.status===401||e.status===403)toast('الرمز غير صالح أو لا يملك صلاحية الكتابة (Contents)');
-    else if(e.status===404)toast('المستودع غير موجود أو الرمز لا يصل إليه');
-    else if(e.status===409||e.status===422)toast('تعارض في الحفظ. أعد تحميل الصفحة ثم حاول مرة أخرى');
-    else toast('تعذّر النشر. تحقق من الاتصال وحاول مرة أخرى');
+ if(publishing)return;
+ if(!admin||!currentUser||currentUser.uid!==ADMIN_UID){toast('سجّل دخول المشرف أولاً');return}
+ publishing=true;const b=$('pubBtn');if(b){b.disabled=true;b.textContent='جارٍ الحفظ…'}
+ try{
+  const snap=await getDocs(collection(db,'products'));
+  const keep=new Set(S.products.map(p=>String(p.id)));
+  const batch=writeBatch(db);
+  snap.forEach(d=>{if(!keep.has(d.id))batch.delete(d.ref)});
+  for(const p of S.products){
+   const clean={...p};
+   if(clean.pending&&clean.pending.indexOf('data:')===0){clean.image=clean.pending;delete clean.pending;delete clean.preview}
+   else {delete clean.pending;delete clean.preview}
+   batch.set(doc(db,'products',String(p.id)),clean);
+   p.image=clean.image;
   }
-  publishing=false;adminUI();
+  batch.set(doc(db,'settings','shop'),S.shop);
+  await batch.commit();
+  dirty=false;toast('تم حفظ المنتجات والإعدادات في Firebase');
+ }catch(e){console.error(e);toast(e.code==='permission-denied'?'صلاحيات Firestore لا تسمح بالحفظ':'تعذّر الحفظ. تحقق من اتصال Firebase')}
+ publishing=false;adminUI();
 }
 async function loadData(){
-  try{const r=await fetch('products.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(j&&Array.isArray(j.products))S=j}catch(e){toast('تعذّر تحميل المنتجات')}
-  for(const id of Object.keys(cart))if(!byId(id))delete cart[id];
-  renderAll();
+ try{
+  const r=await fetch('products.json?v='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('products.json unavailable');
+  const j=await r.json();if(j&&Array.isArray(j.products))S=j;
+  const snap=await getDocs(collection(db,'products'));
+  if(!snap.empty){
+   S.products=snap.docs.map(d=>d.data()).sort((a,b)=>Number(a.id)-Number(b.id));
+   const setting=await getDoc(doc(db,'settings','shop'));
+   if(setting.exists())S.shop={...S.shop,...setting.data()};
+   S.nextId=Math.max(1,...S.products.map(p=>Number(p.id)||0))+1;
+  }
+ }catch(e){console.error(e);toast('تعذّر تحميل بيانات Firebase، نعرض المنتجات المحلية')}
+ for(const id of Object.keys(cart))if(!byId(id))delete cart[id];
+ renderAll();
 }
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ admin=!!(user&&user.uid===ADMIN_UID);
+ if(user&&!admin)signOut(auth).catch(()=>{});
+ renderAll();
+});
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
