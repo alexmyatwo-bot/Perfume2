@@ -3,7 +3,7 @@
 set -e
 
 D=android
-W=$D/app/src/main/assets/www
+W=$D/app/src/main/assets
 
 mkdir -p "$D/app/src/main/java/com/perfume/shop" "$W" \
 "$D/app/src/main/res/mipmap-xxxhdpi" "$D/app/src/main/res/xml"
@@ -145,7 +145,7 @@ public class MainActivity extends Activity {
         "https://alexmyatwo-bot.github.io/Perfume2/";
 
     static final String OFFLINE =
-        "https://appassets.androidplatform.net/www/index.html";
+        "https://appassets.androidplatform.net/assets/index.html";
 
     WebView w;
 
@@ -195,7 +195,7 @@ public class MainActivity extends Activity {
                 boolean ok = false;
 
                 try {
-                    copy(getAssets().open("www/" + rel), out);
+                    copy(getAssets().open(rel), out);
                     ok = true;
                 } catch (IOException ignored) {}
 
@@ -243,7 +243,7 @@ public class MainActivity extends Activity {
         WebViewAssetLoader loader =
             new WebViewAssetLoader.Builder()
                 .addPathHandler(
-                    "/www/",
+                    "/assets/",
                     new WebViewAssetLoader.AssetsPathHandler(this)
                 )
                 .build();
